@@ -29,6 +29,9 @@ core
 Makefile.in
 Makefile
 aclocal.m4
+autom4te.cache
+build
+packbuild
 config.cache
 
 config.h.in
@@ -39,10 +42,9 @@ config.status
 
 configure
 
+depcomp
 geomview
 include
 modules
-build
-packbuild
 stamp-h.in
 stamp-h
