@@ -1,4 +1,4 @@
-(* $Header: /usr/local/cvsroot/geomview/src/bin/geomutil/math2oogl/OOGL.m,v 1.1 2000/06/06 18:59:52 mbp Exp $ *)
+(* $Header: /cvsroot/geomview/geomview/src/bin/geomutil/math2oogl/OOGL.m,v 1.1.1.1 2000/08/15 16:32:42 mphillips Exp $ *)
 
 BeginPackage["OOGL`"]
 
@@ -33,7 +33,7 @@ $GeomRoot = ".";
 (*******************************************************************)
 
 (* Copyright (C) 1992-1998 The Geometry Center
- * Copyright (C) 1998-2000 Geometry Technologies, Inc.
+ * Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips
  *
  * This file is part of Geomview.
  * 

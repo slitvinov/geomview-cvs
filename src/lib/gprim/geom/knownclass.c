@@ -1,5 +1,5 @@
 /* Copyright (C) 1992-1998 The Geometry Center
- * Copyright (C) 1998-2000 Geometry Technologies, Inc.
+ * Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips
  *
  * This file is part of Geomview.
  * 
@@ -24,13 +24,13 @@
 #endif
 
 static char copyright[] = "Copyright (C) 1992-1998 The Geometry Center\n\
-Copyright (C) 1998-2000 Geometry Technologies, Inc.";
+Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
 /*
- * $Header: /usr/local/cvsroot/geomview/src/lib/gprim/geom/knownclass.c,v 1.2 2000/05/17 20:16:28 mbp Exp $
+ * $Header: /cvsroot/geomview/geomview/src/lib/gprim/geom/knownclass.c,v 1.1.1.1 2000/08/15 16:33:17 mphillips Exp $
  */
 
 #include <string.h>
