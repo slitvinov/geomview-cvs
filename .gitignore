@@ -42,6 +42,7 @@ configure
 geomview
 include
 modules
+build
 packbuild
 stamp-h.in
 stamp-h
