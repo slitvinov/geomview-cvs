@@ -1,5 +1,7 @@
 #! /bin/sh
 #
+# $Id$
+#
 dnl
 dnl This is file 'packbuild.in', the template from which 'packbuild'
 dnl is created.  To change 'packbuild', edit this file and run

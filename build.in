@@ -9,7 +9,7 @@ dnl
 dnl
 #! /bin/sh
 #
-#  $Revision$
+#  $Id$
 # 
 # This is the Geomview 'build' script.  Normally you shouldn't
 # use this script --- to configure & compile Geomview see
