@@ -26,7 +26,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/oogl/util/futil.c,v 1.2 2000/09/01 22:38:16 mphillips Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/oogl/util/futil.c,v 1.3 2000/11/02 05:53:24 mphillips Exp $ */
 
 /*
  * Geometry object routines
@@ -876,7 +876,7 @@ void stdio_freemark(struct stdio_mark *mark)
 
 #if defined(AIX) || defined(__osf__) || defined(__hpux) || defined(__FreeBSD__)
 
-#define USE_FSTROPEN_1
+#define USE_FSTROPEN_1 1
 
 #else /* Even more nearly vanilla stdio */
 
