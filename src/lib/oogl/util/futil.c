@@ -26,7 +26,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/oogl/util/futil.c,v 1.5 2001/02/21 22:00:41 mphillips Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/oogl/util/futil.c,v 1.6 2001/02/23 04:41:31 mphillips Exp $ */
 
 /*
  * Geometry object routines
@@ -173,7 +173,7 @@ int ntohs(unsigned int s) {
 #define _cnt __cnt
 #endif 
 
-#ifdef __FreeBSD__
+#if defined(__FreeBSD__) || defined(__CYGWIN__)
 #define _base _bf._base
 #define _ptr _p
 #define _cnt _r
