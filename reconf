@@ -1,4 +1,5 @@
 #! /bin/sh -x
+#$Id$
 
 # This script is intended for use by developers only; it (re)generates
 # all the autoconf/automake derived files from scratch.  Use it to
