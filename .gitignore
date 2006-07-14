@@ -26,6 +26,7 @@ _$*
 *.ln
 core
 # CVS default ignores end
+.dirstamp
 INSTALL
 Makefile.in
 Makefile
@@ -52,9 +53,14 @@ geomview*.tar.*
 geomview-1*
 include
 install-sh
+libtool
+ltmain.sh
 missing
 mkinstalldirs
 modules
 stamp-h.in
 stamp-h
 stamp-h1
+*.lo
+*.la
+.libs
