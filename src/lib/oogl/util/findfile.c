@@ -19,8 +19,8 @@
  * USA, or visit http://www.gnu.org.
  */
 
-#if defined(HAVE_CONFIG_H) && !defined(CONFIG_H_INCLUDED)
-#include "config.h"
+#if HAVE_CONFIG_H
+# include "config.h"
 #endif
 
 #if 0
@@ -30,7 +30,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/oogl/util/findfile.c,v 1.3 2002/04/13 23:24:06 smr99 Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/oogl/util/findfile.c,v 1.4 2006/07/08 20:28:21 rotdrop Exp $ */
 
 #include <stdio.h>
 #include <string.h>
