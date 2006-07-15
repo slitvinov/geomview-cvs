@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/npolylist/npldraw.c,v 1.3 2006/07/08 20:28:19 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/npolylist/npldraw.c,v 1.4 2006/07/14 17:47:17 rotdrop Exp $ */
 
 /*
  * Draw a PolyList using mg library.
@@ -108,7 +108,7 @@ draw_projected_polylist(mgmapfunc NDmap, void *NDinfo, NPolyList *pl)
 }
 
 NPolyList *
-NPolyListDraw( register NPolyList *pl )
+NPolyListDraw( NPolyList *pl )
 {
     static int warned = 0;
 

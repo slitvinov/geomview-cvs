@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plevert.c,v 1.3 2006/07/08 20:28:19 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plevert.c,v 1.4 2006/07/14 17:47:18 rotdrop Exp $ */
 /* $Source: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plevert.c,v $ */
 
 
@@ -42,11 +42,11 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 #include	"polylistP.h"
 
 PolyList *
-PolyListEvert( register PolyList *polylist )
+PolyListEvert( PolyList *polylist )
 {
-	register Poly	*p;
-	register Vertex	*v;
-	register int	i;
+	Poly	*p;
+	Vertex	*v;
+	int	i;
 
 	polylist->flags ^= PL_EVNORM;
 
