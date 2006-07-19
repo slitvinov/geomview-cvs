@@ -1,4 +1,3 @@
-# $Id:$
 SUBDIRS = doc src data
 EXTRA_DIST = reconf geomview.sh INSTALL.Geomview mkmodulesdir \
              $(m4_files)
