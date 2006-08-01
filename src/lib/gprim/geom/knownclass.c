@@ -32,7 +32,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
 /*
- * $Header: /cvsroot/geomview/geomview/src/lib/gprim/geom/knownclass.c,v 1.4 2006/07/14 17:47:15 rotdrop Exp $
+ * $Header: /cvsroot/geomview/geomview/src/lib/gprim/geom/knownclass.c,v 1.5 2006/07/15 19:05:58 rotdrop Exp $
  */
 
 #include <string.h>
@@ -72,7 +72,8 @@ extern int
 	TlistPresent,
 	VectPresent;
 
-extern GeomClass *
+typedef GeomClass *GeomClassPtr;
+extern GeomClassPtr
 	BBoxMethods(),
 	BezierListMethods(),
 	BezierMethods(),
