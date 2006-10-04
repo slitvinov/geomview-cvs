@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plclass.c,v 1.3 2006/07/08 20:28:19 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plclass.c,v 1.4 2006/07/14 17:47:17 rotdrop Exp $ */
 
 
 /*
@@ -75,7 +75,7 @@ PolyListMethods()
 		aPolyListMethods->transform = 
 		  (GeomTransformFunc *) PolyListTransform;
 		aPolyListMethods->transformto = 
-		  (GeomTransformToFunc *) PolyListTransformTo;
+		  (GeomTransformToFunc *) PolyListTransform;
 	}
 	return aPolyListMethods;
 }
