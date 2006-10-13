@@ -39,10 +39,10 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
  * if T is NULL, compute bbox of geom in its native coordinates.
  */
 
-Geom *GeomBound(Geom *geom, Transform T, TransformN *TN, int *axes)
+Geom *GeomBound(Geom *geom, Transform T, TransformN *TN)
 {
     if (geom && geom->Class->bound) {
-	return (*geom->Class->bound) (geom, T, TN, axes);
+	return (*geom->Class->bound) (geom, T, TN);
     }
     return NULL;
 }
