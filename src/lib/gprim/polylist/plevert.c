@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plevert.c,v 1.5 2006/07/15 19:05:58 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plevert.c,v 1.6 2006/12/11 04:50:12 rotdrop Exp $ */
 /* $Source: /cvsroot/geomview/geomview/src/lib/gprim/polylist/plevert.c,v $ */
 
 
@@ -48,9 +48,9 @@ PolyListEvert( PolyList *polylist )
   Vertex	*v;
   int	i;
 
-  polylist->flags ^= PL_EVNORM;
+  polylist->geomflags ^= PL_EVNORM;
 
-  if ((polylist->flags & (PL_HASVN|PL_HASPN)) == 0) {
+  if ((polylist->geomflags & (PL_HASVN|PL_HASPN)) == 0) {
     PolyListComputeNormals(polylist, PL_HASVN|PL_HASPN|PL_HASPFL);
   } else {
     i = polylist->n_polys;
