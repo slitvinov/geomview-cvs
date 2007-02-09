@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/npolylist/nplclass.c,v 1.7 2006/10/15 12:53:12 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/npolylist/nplclass.c,v 1.8 2006/11/04 19:12:56 rotdrop Exp $ */
 
 
 /*
@@ -49,6 +49,7 @@ extern NPolyList *NPolyListFSave(NPolyList *, FILE *outf, char *fname);
 extern NPolyList *NPolyListDelete(NPolyList *);
 extern NPolyList *NPolyListPick(NPolyList *pl, Pick *p, Appearance *ap,
 				Transform T, TransformN *TN, int *axes);
+extern NPolyList *NPolyListBSPTree(NPolyList *mesh, BSPTree *tree, int action);
 
 int	NPolyListPresent = 1;
 
@@ -67,6 +68,7 @@ GeomClass *NPolyListMethods(void)
     aNPolyListMethods->name = (GeomNameFunc *) NPolyListName;
     aNPolyListMethods->methods = (GeomMethodsFunc *) NPolyListMethods;
     aNPolyListMethods->draw = (GeomDrawFunc *) NPolyListDraw;
+    aNPolyListMethods->bsptree = (GeomBSPTreeFunc *) NPolyListBSPTree;
     aNPolyListMethods->bound = (GeomBoundFunc *) NPolyListBound;
     aNPolyListMethods->boundsphere = (GeomBoundSphereFunc *) NPolyListSphere;
     aNPolyListMethods->create = (GeomCreateFunc *) NPolyListCreate;
