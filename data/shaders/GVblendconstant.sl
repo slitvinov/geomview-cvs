@@ -25,15 +25,29 @@
  * unaffected).
  */
 surface
-GVblendconstant(string texturename = ""; color bgcolor = 0; float bgalpha = 0;)
+GVblendconstant(string texturename = ""; color bgcolor = 0;)
 {
+  float channels, Lt, Ot;
+  color Ct;
+
   Ci = Cs;
   Oi = Os;
-  if (texturename != "") {
-    float s = float texture (texturename[0], "fill", 0.0, "width", 0.0);
-    Ci = s * Ci + (1.0 - s) * bgcolor;
-    Oi = s * Oi + (1.0 - s) * bgalpha;
+
+  /* texture support a la GL_BLEND */
+  if (texturename != "" &&
+      textureinfo(texturename, "channels", channels) == 1.0) {
+    if (channels < 3) {
+      Lt = float texture(texturename[0]);
+      Ot = float texture(texturename[1], "fill", 1.0, "width", 0.0);
+      Ci = Lt * Ci + (1.0 - Lt) * bgcolor;
+    } else {
+      Ct = color texture(texturename);
+      Ot = float texture(texturename[3], "fill", 1.0, "width", 0.0);
+      Ci = Ct * Ci + (1.0 - Ct) * bgcolor;
+    }
+    Oi *= Ot;
   }
+
   Ci *= Os;
 }
 
