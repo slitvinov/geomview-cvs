@@ -26,15 +26,23 @@ _$*
 *.ln
 core
 # CVS default ignores end
-build*
-.nfs*
+*.la
+*.lo
 .dirstamp
+.libs
+.nfs*
 INSTALL
 Makefile.in
 Makefile
+ND-blah
 aclocal.m4
 autom4te.cache
 blah
+blah.off
+blah.ps
+blah.rib
+blah.vect
+build*
 config.cache
 
 config.guess
@@ -53,6 +61,8 @@ foolist
 geomview
 geomview*.tar.*
 geomview-1*
+glTexEnvf.3gl
+gvcl-mode.el
 include
 install-sh
 libtool
@@ -60,9 +70,7 @@ ltmain.sh
 missing
 mkinstalldirs
 modules
+patches
 stamp-h.in
 stamp-h
 stamp-h1
-*.lo
-*.la
-.libs
