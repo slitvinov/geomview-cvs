@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/pldraw.c,v 1.13 2007/02/16 22:43:34 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/polylist/pldraw.c,v 1.14 2007/03/10 13:12:07 rotdrop Exp $ */
 
 /*
  * Draw a PolyList using mg library.
@@ -152,9 +152,9 @@ draw_projected_polylist(mgNDctx *NDctx, PolyList *pl)
    * translucent.
    */
   if (NDctx->bsptree && (npl->geomflags & GEOM_ALPHA)) {
-    void *old_tagged_app = BSPTreePushAppearance(NDctx->bsptree, (Geom *)pl);
-    GeomBSPTree((Geom *)(void *)npl, NDctx->bsptree, BSPTREE_ADDGEOM);
-    BSPTreePopAppearance(NDctx->bsptree, old_tagged_app);
+    GeomNodeDataMove((Geom *)pl, (Geom *)npl);
+    GeomBSPTree((Geom *)npl, NDctx->bsptree, BSPTREE_ADDGEOM);
+    GeomNodeDataMove((Geom *)npl, (Geom *)pl);
   }
 
   HPtNDelete(h);
