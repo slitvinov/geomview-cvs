@@ -31,7 +31,7 @@ Copyright (C) 1998-2000 Stuart Levy, Tamara Munzner, Mark Phillips";
 
 /* Authors: Charlie Gunn, Stuart Levy, Tamara Munzner, Mark Phillips */
 
-/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/npolylist/npldraw.c,v 1.18 2007/04/25 19:02:31 rotdrop Exp $ */
+/* $Header: /cvsroot/geomview/geomview/src/lib/gprim/npolylist/npldraw.c,v 1.19 2008/03/16 19:08:41 rotdrop Exp $ */
 
 /*
  * Draw a PolyList using mg library.
@@ -181,6 +181,8 @@ draw_projected_polylist(mgNDctx *NDctx, NPolyList *pl)
 	}
 	mgpolygon(np->n_vertices, V, 1, &np->pn, np->n_vertices, C);
       }
+      break;
+    default:
       break;
     }
   } else {
