@@ -1,7 +1,7 @@
 %%% -*-texinfo-*-
 \tolerance=2000
 \input pt_BR/texinfo
-@c based on /geomview.texi/1.77/Tue Dec 13 20:44:15 2011//
+@c based on 87372458b98b75edb0ae585d27bc1f3e  geomview.texi
 @c @letterpaper
 @setfilename geomview-pt_BR
 @settitle Manual do Geomview
@@ -12,6 +12,9 @@
 @direntry
 * Geomview: (geomview-pt_BR).         Programa interativo de visualiza@,{c}@~ao tridimensional.
 @end direntry
+
+@hyphenation{o-ri-gi-nal-men-te}
+@hyphenation{in-di-vi-dual-men-te}
 
 @titlepage
 @sp 1
@@ -913,7 +916,7 @@ Esse comando inicia o Geomview e chama dois objetos exemplo, um
 tetraedro e um dodecaedro.  Ap@'{o}s poucos segundos tr@^{e}s janelas
 ir@~{a}o aparecer; @pxref{figinitial, Figure}.
 
-@float Figure,figinitial
+@float Figura,figinitial
 @image{figs/initial}
 @caption{Tela Inicial do Geomview.}
 @end float
@@ -922,7 +925,7 @@ O painel @`{a} esquerda @'{e} o painel de controle principal do Geomview; Esse p
 de painel @emph{Main} (principal).  O painel menor ao centro @'{e} o
 painel @emph{Tools} (de ferramentas) e serve para selecionar diferentes tipos de movimentos.
 A janela do lado direito @'{e} a janela de c@^{a}mera e nessa janela voc@^{e} v@^{e} um
-tetraedro rande e um dodecaedro que est@'{a} parcialmente obscurecido
+tetraedro grande e um dodecaedro que est@'{a} parcialmente obscurecido
 pelo tetraedro.
 
 Geomview tem alguns pain@'{e}is mas por padr@~{a}o ele mostra somente esses tr@^{e}s.
@@ -948,7 +951,7 @@ mouse.
 
 Adicionalmente para os dois s@'{o}lidos que est@~{a}o atualmente na tela voc@^{e} pode tamb@'{e}m ver duas molduras de fios
 em forma de caixa na janela de c@^{a}mera.  Essas s@~{a}o as "caixas associadas" dos dois
-objetos.  Por padr@~{a}o Geomview coloca uma caisa associada em torno de cada objeto
+objetos.  Por padr@~{a}o Geomview coloca uma caixa associada em torno de cada objeto
 que @'{e} mostrada de forma que voc@^{e} tenha uma id@'{e}ia de o quanto grande o objeto @'{e}.
 
 Note que quando voc@^{e} move o mouse em torno do tetraedro e do
@@ -988,7 +991,7 @@ painel de ferramentas (@emph{Tools}). Voc@^{e} pode ver o dodecaedro e o tetraed
 ajustando-se ao meio da janela (figura
 @pxref{figlookatworld}).  O bot@~{a}o "Olhar Para" (@emph{Look At}) posiciona a c@^{a}mera em uma posi@,{c}@~{a}o tal
 que o objeto alvo fique centrado na janela.
-@float Figure,figlookatworld
+@float Figura,figlookatworld
 @image{figs/fig2}
 @caption{Olhando para o Objeto Mundo.}
 @end float
@@ -999,7 +1002,7 @@ alvo; voc@^{e} pode ver isso no navegador de alvos (@emph{Targets})
 do painel principal (@emph{Main}).  Um duplo clique no bot@~{a}o direito do mouse sobre um objeto
 @'{e} outra forma de fazer esse objeto tornar-se o objeto alvo.
 
-@float Figure,figappearance
+@float Figura,figappearance
 @image{figs/ap}
 @caption{A Painel Apar@^{e}ncia.}
 @end float
@@ -1020,7 +1023,7 @@ ou n@~{a}o as faces.  Clique sobre o bot@~{a}o novamente para de forma que a exi
 
 Agora clique sobre o bot@~{a}o @emph{[Cf] Faces} sob a palavra @emph{COLOR}. Um
 painel de escolha de cores aparecer@'{a} (@pxref{figcolorchooser, Figure}).
-@float Figure,figcolorchooser
+@float Figura,figcolorchooser
 @image{figs/color}
 @caption{Painel de Escolha de Cores.}
 @end float
@@ -1075,7 +1078,7 @@ Voc@^{e} pode tamb@'{e}m chamar objetos de dentro do Geomview.  Clique sobre o m
 @emph{File} no painel principal (@emph{Main}) e escolha abrir (@emph{Open}).
 O painel de arquivos (@emph{Files}) ir@'{a} aparecer.
 @c
-Abaixo do meio desse painel, onde se l@^{e} @emph{Path List}, temos um navegador com tr@^{e}s linhas detro dele; a
+Abaixo do meio desse painel, onde se l@^{e} @emph{Path List}, temos um navegador com tr@^{e}s linhas dentro dele; a
 segunda linha @'{e} um diret@'{o}rio com montanhas de exemplos do Geomview.
 Clique sobre aquela segunda linha; @pxref{figfilespanel, Figure}. Role para baixo
 na lista de arquivos at@'{e} voc@^{e} ver @file{tref.off}.  Clique sobre aquela linha,
@@ -1083,7 +1086,7 @@ e ent@~{a}o clique sobre o bot@~{a}o @emph{OK}.  Um grande tubo em forma de trev
 ir@'{a} aparecer em sua janela.  Clique sobre o bot@~{a}o @emph{Hide} no painel
 @emph{Files} para dispensar o painel.
 
-@float Figure,figfilespanel
+@float Figura,figfilespanel
 @image{figs/secondlinelist}
 @caption{O Painel de Arquivos.}
 @end float
@@ -1100,7 +1103,7 @@ Para um tutorial sobre criar seus pr@'{o}prios objetos para cham@'{a}-los dentro
 veja @file{doc/oogltour} distribuido com Geomview.  As coisas
 naquele arquivo ir@~{a}o ser incorporadas em futuras vers@~{o}es desse manual.
 
-@float Figure,figtrefdodec
+@float Figura,figtrefdodec
 @image{figs/trefdodecinter}
 @caption{Trevo e Dodecaedro.}
 @end float
@@ -1156,7 +1159,7 @@ Escolhe a cor de fundo da janela de c@^{a}mera para valores fornecidos de
 @c -b 0.5 0.5 0.5 - cinza
 @item -c @var{arquivo}
 Interpreta os comandos GCL em @var{arquivo}, que pode ser o s@'{i}mbolo
-especial @file{-} para a entrada padr@~{a}o.  Paa uma descri@,{c}@~{a}o de GCL,
+especial @file{-} para a entrada padr@~{a}o.  Para uma descri@,{c}@~{a}o de GCL,
 veja @ref{GCL}.
 
 @item -c @var{comando}
@@ -1241,7 +1244,7 @@ comando @code{ui-panel}. Veja @ref{ui-panel, @code{(ui-panel @dots{})}}.
 
 @item -noinit
 N@~{a}o l@^{e} nenhum arquivo de inicializa@,{c}@~{a}o. Por padr@~{a}o, Geomview l@^{e} o arquivo
-@file{.geomview} do systema, seguido daqueles em @file{$@{HOME@}/.geomview} e em
+@file{.geomview} do sistema, seguido daqueles em @file{$@{HOME@}/.geomview} e em
 @file{./.geomview}.
 
 @item -e @var{modulo}
@@ -1273,7 +1276,7 @@ tr@^{e}s de forma que por padr@~{a}o as outras n@~{a}o aparecem.  Essa se@,{c}@~
 manual introduz alguns conceitos b@'{a}sicos que s@~{a}o usados nas se@,{c}@~{o}es restantes
 do manual e descreve o painel principal (@emph{Main}).
 @c
-@float Figure,figmainpanel
+@float Figura,figmainpanel
 @image{figs/main}
 @caption{O Painel Principal}
 @end float
@@ -1296,7 +1299,7 @@ trata objetos geom@'{e}tricos.  Por exemplo, voc@^{e} pode mover c@^{a}meras pel
 e adicion@'{a}-las e apag@'{a}-las como objetos geom@'{e}tricos.  C@^{a}meras n@~{a}o
 s@~{a}o mostradas na tela como um objeto que voc@^{e} v@^{e}.  Cada
 c@^{a}mera tem uma janela de c@^{a}mera separada que mostra a vis@~{a}o como vista atrav@'{e}s da lente
-daquela c@^{a}mera.  (@'{E} pass@'{i}vel para cada c@^{a}mera mostrar uma representa@,{c}@~{a}o
+daquela c@^{a}mera.  (@'{E} poss@'{i}vel para cada c@^{a}mera mostrar uma representa@,{c}@~{a}o
 geom@'{e}trica de outras c@^{a}meras.  Veja @ref{Cameras}.)
 
 Devido ao fato de Geomview tratar c@^{a}meras e objetos geom@'{e}tricos muito similarmente,
@@ -1331,7 +1334,7 @@ movendo o mouse.  Existem muitos modos de movimento diferentes, cada modo de mov
 aplicando um diferente tipo de movimento.  O navegador de modos de movimento (@emph{MOTION MODE})
 no painel principal indica o modo de movimento atual.  O
 padr@~{a}o @'{e} a rota@,{c}@~{a}o ("Rotate").  Voc@^{e} pode mudar o modo corrente de movimento
-selecionando um no modo de movimento no navegador de modos de movimento (@emph{MOTION MODE}), ou usando o
+selecionando um modo de movimento no navegador de modos de movimento (@emph{MOTION MODE}), ou usando o
 painel de ferramentas (@emph{Tools}).  Para maiores informa@,{c}@~{o}es sobre modos de movimento,
 veja @ref{Movimentos do Mouse}.
 
@@ -1422,7 +1425,7 @@ Existem muitos caminhos para chamar um objeto dentro do Geomview.
 Se voc@^{e} clicar no bot@~{a}o @emph{Load} no painel principal do Geomview (@emph{Main}),
 o painel de arquivos (@emph{Files}) ir@'{a} aparecer. 
 
-@float Figure,figmyfilelist
+@float Figura,figmyfilelist
 @image{figs/myfilelist}
 @caption{O Painel de Arquivos.}
 @end float
@@ -1475,7 +1478,7 @@ chamar o arquivo como se voc@^{e} o tivesse chamado com o bot@~{a}o @emph{Add} n
 painel de arquivos (@emph{Files}).  Se, ap@'{o}s fazer surgir o pequeno painel @emph{Load}
 com @kbd{<}, voc@^{e} decidir que quer usar o grande painel de arquivos (@emph{Files})
 ap@'{o}s tudo, pressione o bot@~{a}o @emph{File Browser}.
-@float Figure,figloadpanel
+@float Figura,figloadpanel
 @image{figs/load}
 @caption{O Painel de Chamar Arquivos.}
 @end float
@@ -1504,7 +1507,7 @@ painel principal (@emph{Main}).@refill
 Essa se@,{c}@~{a}o descreve a intera@,{c}@~{a}o b@'{a}sica com o mouse.  Para detalhes,
 veja @ref{Comandos}.
 
-@float Figure,figtools
+@float Figura,figtools
 @image{figs/tools}
 @caption{O Painel de Ferramentas.}
 @end float
@@ -1812,7 +1815,7 @@ Geomview possui tr@^{e}s pain@'{e}is que levam voc@^{e} a modificar apar@^{e}nci
 
 O painel de Apar@^{e}ncia (@emph{Appearance}) leva voc@^{e} a modificar as mais comuns propriedades de
 apar@^{e}ncia do objeto alvo.
-@float Figure,figap
+@float Figura,figap
 @image{figs/ap}
 @caption{O Painel de Apar@^{e}ncia.}
 @end float
@@ -1853,7 +1856,7 @@ Os quatro bot@~{o}es sob @emph{Color} rotulados @emph{Faces}, Arestas (@emph{Edg
 Normais (@emph{Normals}), e @emph{BBox} permitem a voc@^{e} especificar a cor do
 aspecto correspondente de um geom alvo.  Clicando sobre um
 deles faz com que apare@,{c}a um painel de escolha de cores.
-@float Figure,figcolorchooserpanel
+@float Figura,figcolorchooserpanel
 @image{figs/color}
 @caption{Painel de Escolha de Cor.}
 @end float
@@ -2004,7 +2007,7 @@ esse mesmo objeto ao campo de vis@~{a}o.
 O painel de materiais (@emph{Materials}) controla as propriedades materiais das surperf@'{i}cies.
 O painel de materiais trabalha com o objeto alvo da mesma forma que o
 painel de apar@^{e}ncia (@emph{Appearance}) faz.
-@float Figure,figmatpanel
+@float Figura,figmatpanel
 @image{figs/mat}
 @caption{O Painel de Materiais.}
 @end float
@@ -2141,7 +2144,7 @@ Uma c@^{a}mera no Geomview @'{e} o objeto que corresponde a uma janela de c@^{a}
 Por padr@~{a}o existe somente uma c@^{a}mera, mas @'{e} poss@'{i}vel ter tantas quantas
 voc@^{e} quiser.  Voc@^{e} pode controlar certos aspectos do objeto vis@'{i}vel atualmente na janela de c@^{a}mera
 arrastando em cada janela de c@^{a}mera via o painel @emph{Cameras}.
-@float Figure,figcamerapanel
+@float Figura,figcamerapanel
 @image{figs/cam}
 @caption{O Painel de C@^{a}mera.}
 @end float
@@ -2278,7 +2281,7 @@ Esse bot@~{a}o dispensa o painel de @emph{Cameras}.
 O painel @emph{Save} do Geomview permite a voc@^{e} armazenar objetos do Geomview e outra
 informa@,{c}@~{a}o em arquivos que voc@^{e} pode recuperar dentro do Geomview ou a partir de outros
 programas.
-@float Figure,figsavepanel
+@float Figura,figsavepanel
 @image{figs/save}
 @caption{O Painel Gravar.}
 @end float
@@ -2408,7 +2411,7 @@ texto e pressionar @kbd{@key{Enter}} tantas vezes quantas voc@^{e} quiser, em ge
 mesmo que voc@^{e} pressione (@kbd{@key{Enter}}) com o cursor no painel de
 comandos ( @emph{Commands}), Geomview tenta interpretar se aquele texto que voc@^{e} tiver digitado no
 campo de texto como um comando.
-@float Figure,figcommandpanel
+@float Figura,figcommandpanel
 @image{figs/command}
 @caption{O Painel de Comandos.}
 @end float
@@ -2419,7 +2422,7 @@ pertencem realmente a qualquer dos outros paine@'{e}is.  Na atual vers@~{a}o do
 Geomview, o painel obscuro (@emph{Obscure}) inclui o navegador 
 @emph{NORMALIZE GEOMETRY}, que controla o tipo de normaliza@,{c}@~{a}o de geometria que Geomview faz,
 e muitos bot@~{o}es que afetam estilo de movimento.
-@float Figure,figobscurepanel
+@float Figura,figobscurepanel
 @image{figs/obscure}
 @caption{O painel de Comandos.}
 @end float
@@ -8033,9 +8036,9 @@ forcing them to be treated as a single command.
 @findex quote
 @table @code
 @item (quote EXPR)
-retorna a symbolic lisp expression @var{EXPR} without evaluating
-it. Note, however, that @code{quote} parses @var{EXPR} as if it should
-be evaluated. @xref{eval, @code{(eval @dots{})}}.
+retorna uma express@~{a}o simb@'{o}lica em lisp @var{EXPR} sem
+avali@'{a}-la. Note, todavia, que @code{quote} analisa @var{EXPR} como se ela pudesse
+ser avaliada. @xref{eval, @code{(eval @dots{})}}.
 @end table
 
 @node rawevent, rawpick, quote, GCL Reference
@@ -8043,10 +8046,10 @@ be evaluated. @xref{eval, @code{(eval @dots{})}}.
 @findex rawevent
 @table @code
 @item (rawevent dev val x y t)
-Enter the specified raw event into the event queue.  The
-arguments directly specify the members da event structure
-used internally by geomview.  This is the lowest level event
-handler and is not intended for general use.
+Coloca o evento de linha especificado em uma fila de eventos.  Os
+argumento especificam diretamente os membros da estrutura do evento
+usada internamente pelo geomview.  Esse @'{e} o manipulador de evento de mais
+baixo n@'{i}vel e n@~{a}o foi pensado para uso geral.
 @end table
 
 @node rawpick, read, rawevent, GCL Reference
@@ -8064,9 +8067,9 @@ intended for external use.
 @findex read
 @table @code
 @item (read @{geometry|camera|apar@^{e}ncia|image|ntransform|transform|command@} @{GEOMETRY ou CAMERA ou @dots{}@})
-Read and interpret the text in @dots{} as containing the
-given type of data.  Useful for defining objetos using OOGL
-reference syntax, e.g.
+L@^{e} e interpreta o texto em @dots{} como contendo o
+tipo de dado fornecido.  @'{U}til para definir objetos usando a sintaxe
+de refer@^{e}ncia OOGL, e.g.
 @example
 (geometry  thing @{ INST  transform : T    geom : fred @})
 (read  geometry  @{ define fred
@@ -8084,12 +8087,12 @@ reference syntax, e.g.
 @findex real-id
 @table @code
 @item (real-id ID)
-Returns a sequ@^{e}ncia de caracteres canonically identifying the given ID,
-or @code{nil} if the objeto does not exist.  Exemplos:
+Retorna uma sequ@^{e}ncia de caracteres canonicamente identificando o ID fornecido,
+ou @code{nil} se o objeto n@~{a}o existe.  Exemplos:
  (if (real-id fred) (delete fred))
-deletes @code{fred} if it exists but reports no error if it doesn't, and
+apaga @code{fred} se esse arquivo existir mas retorna sem erro se esse arquivo n@~{a}o existir, e
  (if (= (real-id targetgeom) (real-id World)) () (delete targetgeom))
-deletes @code{targetgeom} if it is different from the World.
+apaga @code{targetgeom} se esse arquivo for diferente do World.
 @end table
 
 @node redraw, regtable, real-id, GCL Reference
@@ -8097,8 +8100,8 @@ deletes @code{targetgeom} if it is different from the World.
 @findex redraw
 @table @code
 @item (redraw CAM-ID)
-States that the view in CAM-ID should be redrawn on the
-next pass through the main loop ou the next invocation of @code{draw}.
+Declara que o visual em CAM-ID deve ser redesenhado na
+pr@'{o}xima passagem atrav@'{e}s do ciclo principal ou da pr@'{o}xima vez que @code{draw} for chamada.
 @end table
 
 @node regtable, rehash-emodule-path, redraw, GCL Reference
@@ -8114,12 +8117,12 @@ shows the registry table
 @findex rehash-emodule-path
 @table @code
 @item (rehash-emodule-path)
-Rebuilds the application (external module) browser by reading all
-.geomview-* files in all directories on the emodule-path.  Primarily
-intended for internal use; any applications defined by
-@code{(emodule-define @dots{})} commands outside dos .geomview-* files on
-the emodule-path will be lost.  Does not sort the entries in the
-brower. @xref{emodule-sort, @code{(emodule-sort)}}.
+Reconstr@'{o}i o navegador de (m@'{o}dulo externo) aplica@,{c}@~{a}o atrav@'{e}s da leitura de todos os
+arquivos .geomview-* em todos os diret@'{o}rios retornados pelo comando emodule-path.  Primariamente
+pensado para uso interno; quaisquer aplica@,{c}@~{o}es definidas por
+comandos @code{(emodule-define @dots{})} fora dos arquivos .geomview-* sobre o comando
+emodule-path ir@~{a}o ser perdidos.  N@~{a}o ordena as entradas no
+navegador. @xref{emodule-sort, @code{(emodule-sort)}}.
 @xref{emodule-define, @code{(emodule-define @dots{})}}.
 @end table
 
@@ -8128,7 +8131,7 @@ brower. @xref{emodule-sort, @code{(emodule-sort)}}.
 @findex replace-geometry
 @table @code
 @item (replace-geometry GEOM-ID PART-SPECIFICATION GEOMETRY)
-Replace a part da objeto geom@'{e}trico for GEOM-ID.
+Substitui uma parte do geom@'{e}trico for GEOM-ID.
 @end table
 
 @node rib-display, rib-snapshot, replace-geometry, GCL Reference
@@ -8136,41 +8139,41 @@ Replace a part da objeto geom@'{e}trico for GEOM-ID.
 @findex rib-display
 @table @code
 @item (rib-display [frame|tiff] FILEPREFIX)
-Set Renderman display to framebuffer (popup screen janela) ou a
-TIFF format disk file. FILEPREFIX is used to construct
-names da form @code{prefixNNNN.suffix}. (i.e. foo0000.rib)
-The number is incremented on every call to @code{rib-snapshot} and
-reset to 0000 when @code{rib-display} is called. TIFF files are given
-the same prefix and number as the RIB file (i.e. foo0004.rib
-generates foo0004.tiff). The default FILEPREFIX is @code{geom} and
-the default format is TIFF. (Note that geomview just generates a
-RIB file, which must then be rendered.)
+Ajusta o display Renderman para framebuffer (janela que surge na tela) ou para
+um arquivo de disco no formato TIFF. FILEPREFIX @'{e} usado para construir
+nomes da forma @code{prefixNNNN.suffix}. (i.e. foo0000.rib)
+O n@'{u}mero @'{e} incrementado a cada chamada a @code{rib-snapshot} e
+retorna a 0000 quando @code{rib-display} @'{e} chamado. Arquivos TIFF s@~{a}o fornecidos
+com o mesmo prefixo e n@'{u}mero que o arquivo RIB correspondente (i.e. foo0004.rib
+gera foo0004.tiff). O padr@~{a}o FILEPREFIX @'{e} @code{geom} e
+o formato padr@~{a}o @'{e} TIFF. (Note que geomview apenas gera um
+arquivo RIB, o qual deve ser processado.)
 @end table
 
 @node rib-snapshot, scale, rib-display, GCL Reference
 @subsection rib-snapshot
 @findex rib-snapshot
 @table @code
-@item (rib-snapshot CAM-ID [filename])
-Write Renderman snapshot (in RIB format) of CAM-ID to <filename>.  If no
-filename specified, see @ref{rib-display, @code{(rib-display @dots{}}} for an
-explanation do filename used.
+@item (rib-snapshot CAM-ID [nomearquivo])
+Escreve um instant@^{a}neo Renderman (no formato RIB) de CAM-ID gavando em <nomearquivo>.  Se n@~{a}o
+for especificado um nomearquivo, veja @ref{rib-display, @code{(rib-display @dots{}}} para uma
+explana@,{c}@~{a}o do nomearquivo usado.
 @end table
 
 @node scale, scene, rib-snapshot, GCL Reference
 @subsection scale
 @findex scale
 @table @code
-@item (scale GEOM-ID FACTOR [FACTORY FACTORZ])
-Scale GEOM-ID, multiplying its size by FACTOR.  The factors 
-should be positive numbers.  If FACTORY and FACTORZ are 
-present and non-zero, the objeto is scaled by FACTOR in x, by 
-FACTORY in y, and by FACTORZ in z.  If only FACTOR is present, 
-the objeto is scaled by FACTOR in x, y, and z.  Scaling only 
-really makes sense in Euclidean space.  Mouse-driven scaling in 
-other spaces is not allowed;  the scale command may be issued 
-in other spaces but should be used with caution because it may 
-cause the data to extend beyond the limits do space.
+@item (scale GEOM-ID FATOR [FATORY FATORZ])
+Ajusta proporcionalmente GEOM-ID, multiplicando seu tamanho por FATOR.  Os fatores 
+devem ser n@'{u}meros positivos.  Se FATORY e FATORZ estiverem 
+presentes e forem n@~{a}o nulos, o objeto @'{e} ajustado proporcionalmente por FATOR na dire@,{c}@~{a}o x, por 
+FATORY na dire@,{c}@~{a}o y, e por FATORZ na dire@,{c}@~{a}o z.  Se somente FATOR estiver presente, 
+o objeto @'{e} justado proporcionalmente por FACTOR nas tr@^{e}s dire@,{c}@~{o}es x, y, e z.  Ajustes proporcionais somente
+fazem sentido realmente no espa@,{c}o de Euclides.  Ajustes proporcionais usando o mouse nos 
+outros espa@,{c}o n@~{a}o @'{e} permitido;  o comando scale pode ser emitido 
+em outros espa@,{c}os mas deve ser usado com cuidado pelo fato de poder 
+fazer com que dados extendam-se para al@'{e}m dos limites do espa@,{c}o.
 @end table
 
 @node scene, set-clock, scale, GCL Reference
@@ -8186,8 +8189,8 @@ Make CAM-ID look at GEOMETRY instead of at the universe.
 @findex set-clock
 @table @code
 @item (set-clock TIME)
-Adjusts the clock for this command stream to read @var{TIME} (in
-seconds) as do moment the command is received. @xref{sleep-until,
+Ajusta o rel@'{o}gio para esse fluxo de comando para ler @var{TIME} (em
+segundos) a partir do momento que o comando @'{e} recebido. @xref{sleep-until,
 @code{(sleep-until @dots{})}}. @xref{clock, @code{(clock @dots{})}}.
 @end table
 
@@ -8196,13 +8199,13 @@ seconds) as do moment the command is received. @xref{sleep-until,
 @findex set-conformal-refine
 @table @code
 @item (set-conformal-refine CMX [N [SHOWEDGES]])
-Sets the parameters for the refinement algorithm used in drawing
-in the conformal model.  CMX is the cosine do maximum angle
-an edge can bend before it is refined.  Its value should be between
--1 and 1; the default is 0.95; decreasing its value will cause less
-refinement.  N is the maximum number of iterations of refining;
-the default is 6.  SHOWEDGES, which should be @code{no} ou @code{yes},
-determines se interior edges in the refinement are drawn.
+Ajusta os par@^{a}metros para o algor@'{i}tmos de refinamento usado no desenho
+no modelo conformacional.  CMX @'{e} o cosseno do maior @^{a}ngulo
+e arestas podem entortar antes de serem refinadas.  Seus valores devem estar entre
+-1 e 1; o padr@~{a}o @'{e} 0.95; deminuindo seu valor ir@'{a} fazer causar menos
+refinamento.  N @'{e} o n@'{u}meo m@'{a}ximo de itera@,{c}@~{o}es de refinamento;
+o padr@~{a}o @'{e} 6.  SHOWEDGES, que pode ser @code{no} ou @code{yes},
+determina se arestas interiores no refinamento s@~{a}o desenhadas.
 @end table
 
 @node set-emodule-path, set-load-path, set-conformal-refine, GCL Reference
@@ -8210,14 +8213,14 @@ determines se interior edges in the refinement are drawn.
 @findex set-emodule-path
 @table @code
 @item (set-emodule-path (PATH1 @dots{} PATHN))
-Sets the search path for external modules.  The PATHi should
-be pathnames of directories containing, for each module, the
-module's executable file and a .geomview-<modulename> file
-which contains an (emodule-define @dots{}) command for that
-module.  This command implicitly calls (rehash-emodule-path)
-to rebuild the application brower from the new path setting.
-The special directory name @code{+} is replaced by the existing path,
-so e.g. (set-emodule-path (mydir +)) prepends mydir to the path.
+Ajusta o caminho de busca por m@'{o}dulos externos.  Os PATHi devem
+ser nomes de caminho de diret@'{o}rios contendo, para cada m@'{o}dulo, o
+arquivo execut@'{a}vel do m@'{o}dulo e um arquivo .geomview-<modulename>
+que cont@'{e}m um comando (emodule-define @dots{}) para aquele
+m@'{o}dulo.  Esse comando implicitamente chama (rehash-emodule-path)
+para reconstruir o navegador de aplica@,{c}@~{o}es a partir do novo caminho ajustado.
+O nome especial de diret@'{o}rio @code{+} @'{e} substitu@'{i}do pelo caminho atual,
+ent@~{a}o e.g. (set-emodule-path (meudir +)) anexa meudir no in@'{i}cio do caminho.
 @end table
 
 @node set-load-path, set-motionscale, set-emodule-path, GCL Reference
@@ -8225,10 +8228,10 @@ so e.g. (set-emodule-path (mydir +)) prepends mydir to the path.
 @findex set-load-path
 @table @code
 @item (set-load-path (PATH1 @dots{} PATHN))
-Sets search path for command, objeto geom@'{e}trico, etc. files.  The PATHi
-are sequ@^{e}ncias de caracteres giving the pathnames of directories to be searched.
-The special directory name @code{+} is replaced by the existing path,
-so e.g. (set-load-path (mydir +)) prepends mydir to the path.
+Ajusta o caminho de busca para comando, objeto geom@'{e}trico, arquivos, etc. Os PATHi
+s@~{a}o sequ@^{e}ncias de caracteres fornecendo os nomesmde caminho de diret@'{o}rios a serem buscados.
+O nome especial de diret@'{o}rios @code{+} @'{e} substitu@'{i}do pelo caminho atual,
+ent@~{a}o e.g. (set-load-path (meudir +)) anexa meudir no in@'{i}cio do caminho.
 @end table
 
 @node set-motionscale, setenv, set-load-path, GCL Reference
@@ -8236,24 +8239,24 @@ so e.g. (set-load-path (mydir +)) prepends mydir to the path.
 @findex set-motionscale
 @table @code
 @item (set-motionscale X)
-Set the movimento scale factor to X (default value 0.5).  These
-commands scale their movimento by an amount which depends on the
-distance from the frame to the center and on the size da
-frame.  Specifically, they scale by
+Ajusta o fator de proporcionalidade do movimento para X (o valor padr@~{a}o @'{e} 0.5).  Esses
+comandos ajustam proporcionalmente seu movimento por uma quantidade que depende da
+dist@^{a}ncia do quadro ao centro e do tamanho do
+quadro.  Especificamente, ele ajusta de forma proporcional
         dist + scaleof(frame) * motionscale
-where dist is the distance from the center to the frame and
-motionscale is the movimento scale factor set by this function.
-Scaleof(frame) measures the size do frame objeto.
+onde dist @'{e} a dit@^{a}ncia a partir do centro ao quadro e
+motionscale @'{e} o fator de ajuste proporcional do movimento ajustado por essa fun@,{c}@~{a}o.
+Scaleof(frame) mede o tamanho do objeto frame.
 @end table
 
 @node setenv, setq, set-motionscale, GCL Reference
 @subsection setenv
 @findex setenv
 @table @code
-@item (setenv name string)
-sets the environment variable @code{name} to the value @var{string};
-the name is visible to geomview (as in pathnames containing @code{$name})
-and to processes it creates, e.g. external modules.
+@item (setenv nome string)
+ajusta a vari@'{a}vel de ambiente @code{nome} para o valor @var{string};
+o nome @'{e} vis@'{i}vel para o geomview (como em nomes de caminho contendo @code{$nome})
+e para processos cria-se, e.g. m@'{o}dulos externos.
 @end table
 
 @node setq, sgi, setenv, GCL Reference
@@ -9712,7 +9715,7 @@ Thank you.
 
 @node Lista de Figuras,  , Indice de Funcoes, Top
 @unnumbered Lista de Figuras
-@listoffloats Figure
+@listoffloats Figura
 
 @bye
 
