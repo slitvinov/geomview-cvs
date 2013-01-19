@@ -8208,7 +8208,7 @@ into a GLX Pixmap buffer, which is also off-screen but may or may not
 reside in video RAM.  Rendering may or may not be accelerated. The
 problem with on-screen snapshots is that the window must be mapped and
 not obscured by other windows. So on-screen snapshots will not work in
-the background, or when a screen safer is active. With "ps", dumps a
+the background, or when a screen saver is active. With "ps", dumps a
 Postscript picture representing the view from that window;
 hidden-surface removal might be incorrect. With "ppm", dumps a
 PPM-format image produced by geomview's internal software renderer; this
