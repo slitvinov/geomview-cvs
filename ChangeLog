@@ -1,3 +1,266 @@
+2014-03-12    <claus@anaxagoras.wireless.localnet>
+
+	* Finally, release version 1.9.5 to bring this to an end. v1.9.5
+	brings real nice new features (but those were implemented ages
+	ago, around 2007/2008. Somehow lost track.
+
+2014-03-12  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* doc/.cvsignore: Again, ignore version.texi.
+
+	* configure.ac:
+	Fix bug introduced by previous commit (trying to get rid of pesky OSX
+	"finite is deprecated" and why should I care for this messages.
+
+	* NEWS: Update my email address.
+
+	* doc/version-pt_BR.texi, doc/version.texi: These _are_ auto-generated.
+
+	* GeomviewInstall.OSX:
+	Blah about OSX. May or may not be helpful for others.
+
+	* src/bin/NDview/Makefile.am, src/bin/NDview/NDdemo, src/bin/NDview/NDdemo.tcl, src/bin/NDview/NDview, src/bin/NDview/NDview.tcl, src/bin/NDview/ndview.c, src/bin/cplxview/Makefile.am, src/bin/crayola/Crayola, src/bin/crayola/tkcrayola.c, src/bin/flythrough/Makefile.am, src/bin/ginsu/Makefile.am, src/bin/graffiti/Makefile.am, src/bin/hinge/Makefile.am, src/bin/labeler/Labeler, src/bin/ndutils/GeExDir.c, src/bin/ndutils/slicer.c, src/bin/ndutils/snapshot.c, src/bin/stereo/Makefile.am, src/bin/sweep/Makefile.am, src/bin/tackdown/Makefile.am, src/bin/transformer/Makefile.am:
+	Maintenance commit, make it compile.
+
+	* doc/Makefile.am: Include the FAQ in the dist.
+
+	* .cvsignore, AUTHORS, NEWS, README, configure.ac, doc/geomview-pt_BR.texi, doc/geomview.texi, doc/version-pt_BR.texi, doc/version.texi, rcs2log, src/bin/animate/glob.c, src/bin/animate/xanimate.c, src/bin/geomutil/vrml2oogl/lib/QvToWebOOGL.c++, src/bin/geomview/common/help.c, src/bin/geomview/x11/gvui.c, src/bin/togeomview/togeomview.c, src/lib/fexpr/complex.c, src/lib/fexpr/fexpr.h, src/lib/gprim/comment/commentsave.c, src/lib/gprim/mesh/meshsave.c, src/lib/gprim/ndmesh/ndmeshsave.c, src/lib/shade/image.c:
+	Just a maintenance commit, make the stuff compile etc.
+
+2013-07-28  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/FAQ/FAQ-pt_BR.html, doc/FAQ/FAQ-pt_BR.tex, doc/FAQ/FAQ.html, doc/FAQ/README:
+	Adding FAQ.html, FAQ-pt_BR.html and FAQ-pt_BR.tex to FAQ directory
+
+	* doc/FAQ/FAQ.tex, doc/FAQ/README:
+	Adding README and FAQ.tex to FAQ directory
+
+	* doc/geomview-pt_BR.texi:
+	pt_BR translation - change manipular to controlar
+	and other minor changes
+
+2013-01-19  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview.texi: safer to saver
+
+	* doc/geomview.texi: miscellaneous small adjusts
+
+2013-01-17  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: Change Figure to Figura and others changes
+
+2011-12-13  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi:
+	Adjust in pt_BR for update to 1.77 version of geomview.texi
+
+	* doc/geomview.texi: An empty line adjust
+
+	* doc/geomview.texi:
+	Moving the "normalization" for new position in "Appearance Panel"
+
+	* doc/geomview-pt_BR.texi: partial pt_BR translation
+
+2011-11-27  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: partial pt_BR translation
+
+2011-10-13  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: partial pt_BR translation
+
+2011-10-13  Steve M. Robbins  <steve@sumost.ca>
+
+	* src/lib/mg/rib/mgrib.c: Revert previous change.
+
+	* src/lib/mg/rib/mgrib.c: Ensure format strings are literals.
+	See http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=643382.
+
+	* src/lib/oogl/util/glob.c: Fix segfault on startup.
+
+2011-09-29  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview.texi: changing ")w" to ")"
+
+	* doc/geomview.texi: adjusting modulename to module NAME
+
+2011-09-18  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: small adusts
+
+	* doc/pt_BR/texinfo.tex: see and See to portuguese veja and Veja
+
+2011-08-28  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: Command reference (partial) translation
+
+	* doc/geomview.texi: small adjust "Not that" to "Note that"
+
+2011-08-21  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/pt_BR/geomview_cvs.sh: add the "pt" code language into script
+
+2011-08-20  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/pt_BR/acentos_texinfo_utf8.sh:
+	script that convert from utf8 to texi diacritical marks.
+
+	* doc/version-pt_BR.texi: translation of February to Fevereiro
+
+	* doc/pt_BR/geomview_cvs.sh: adjusting for convert /figs/*.ps to pdf.
+
+	* doc/oogltour, doc/oogltour-pt_BR:
+	oogltour-pt_BR conversion to utf8 charset
+	oogltour -> Inspect to Inspect/Appearence and
+	Normalization to Normalize.
+
+	* doc/geomview-pt_BR.texi:
+	General update from english cvs ancient version 1.65 to current version 1.72.
+
+2010-09-07  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview.texi: Adjusting "differene" to "difference"
+
+2010-08-15  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: Manual Portuguese Translation.
+	more work in geomview-pt_BR
+
+	* doc/pt_BR/acentos_texinfo.sh: Manual Portuguese Translation.
+	Commit of acentos_texinfo.sh
+
+2010-08-07  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: Manual Portuguese Translation.
+	Partial update for exemple 3.
+
+2010-07-31  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: Manual Portuguese Translation.
+	Many small adjusts. Updating exemple 2.
+
+2010-07-25  Jorge Barros de Abreu  <ficmatin01@solar.com.br>
+
+	* doc/geomview-pt_BR.texi: Manual Portuguese Translation.
+	Many small adjusts.
+
+	* doc/geomview.texi: Replacing "Lighting" by "Lights" due to
+	the painel caption is "Lights"
+
+	* doc/pt_BR/geomview_cvs.sh: Manual Portuguese Translation.
+	Updating locally compilation script.
+
+	* doc/geomview-pt_BR.texi: Manual Portuguese Translation.
+	Updating from English cvs version to 1.70.
+
+	* doc/pt_BR/geomview-pt_BR.texi: Manual Portuguese Translation.
+	Removing geomview-pt_BR that was putted in a worng directory.
+
+	* doc/pt_BR/geomview-pt_BR.texi:
+	Manual Portuguese Translation. Updating from English cvs version to 1.70.
+
+2010-03-14  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* configure.ac, m4/geomview.m4: Remove RANLIB.
+
+	* m4/.cvsignore: Ignore the new libtool files.
+
+	* src/bin/geomview/x11/gvui.c: FORTIFY_SOURC stuff.
+
+	* src/bin/geomview/x11/gvcamui.c: Unused variable.
+
+	* src/bin/geomview/common/help.c: FORTIFY_SOURCE stuff.
+
+	* src/bin/geomview/common/event.c: Fix a strict-aliasing issue.
+
+	* src/bin/geomview/common/comm.c, src/bin/togeomview/togeomview.c:
+	FORTIFY_SOURCE stuff.
+
+	* src/lib/geometry/cmodel/cm_geometry.c, src/lib/geometry/geomtypes.h, src/lib/geometry/hpointn/hpointn.h:
+	Handle some strict aliasing stuff.
+
+	* m4/geomview.m4, configure.ac: Add AC_CONFIG_MACRODIR()
+
+	* src/lib/geometry/hpoint3/hpoint3.h, src/lib/geometry/hpointn/hpointn.h, src/lib/oogl/refcomm/streampool.c, src/lib/gprim/mesh/meshP.h, src/lib/gprim/mesh/meshdraw.c, src/lib/gprim/ndmesh/ndmeshP.h, src/lib/gprim/ndmesh/ndmeshdraw.c, src/lib/gprim/npolylist/npldraw.c, src/lib/gprim/npolylist/npolylistP.h, src/lib/gprim/polylist/polylistP.h, src/lib/gprim/quad/quadP.h, src/lib/gprim/quad/quaddraw.c:
+	Deal with strict aliasing issues.
+
+	* src/bin/geomutil/vrml2oogl/lib/QvToWebOOGL.c++: Fix a format string.
+
+	* src/bin/geomutil/math2oogl/math2oogl.c, src/bin/geomutil/ucd/ucdtooff.c, src/bin/animate/xanimate.c:
+	Deal with FORTIFY_SOURCE warnings.
+
+	* src/bin/geomutil/vrml2oogl/lib/QvToWebOOGL.c++: Fix a format issue.
+
+	* src/lib/gprim/ndmesh/ndmeshsave.c, src/lib/gprim/mesh/meshsave.c:
+	Get rid of some "warn unused result" warnings.
+
+	* src/lib/gprim/sphere/spheremisc.c, src/lib/mg/common/mg.c:
+	Address an aliasing issue between HPoint3 and Point3.
+
+	* src/lib/mg/rib/mgrib.c: Replace bogus calls to sprintf() by strcpy().
+
+2010-03-13  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* src/lib/gprim/comment/commentsave.c:
+	New function ign_fwrite(), an error-ignorant fwrite() trampoline in
+	order to get rid of some annoying compiler warnings.
+
+	* src/lib/gprim/discgrp/weeks_dirdom.c:
+	Fix some broken access to excess array elements.
+
+	* src/lib/gprim/geom/geomstream.c:
+	Forcibly ignore the return value of dup().
+
+	* src/lib/shade/image.c:
+	New function ign_fwrite(), an error-ignorant fwrite() trampoline in
+	order to get rid of some annoying compiler warnings.
+
+	* src/lib/oogl/util/ppopen.c:
+	ppopen(): use fprintf(stderr, ...), not write(2, ...). Otherwise the
+	error message might get garbled because later we use perror(), which
+	goes through the stdio library.
+
+	* src/lib/oogl/util/futil.c: fputnf(): allow fwrite() to fail.
+
+	* src/lib/oogl/lisp/lisp.c: Lsummarize(): allow fread() to fail.
+
+2010-01-12  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* src/lib/gprim/list/listdraw.c: Fix a silly allocation bug of mine.
+
+2009-09-16  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* m4/geomview.m4: Add some more tests.
+
+2009-06-09  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* src/lib/oogl/refcomm/streampool.c:
+	PoolIn() had one possibility to return with a destroyed handle.
+
+	* src/bin/ndutils/wrappers.c: Tk_PhotoPutBlock() fix.
+
+2009-02-18  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* ChangeLog, README, doc/Makefile.am, doc/version-pt_BR.texi:
+	Build-system fixes.
+
+2009-02-08  Claus-Justus Heine  <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
+
+	* doc/geomview.texi, doc/version-pt_BR.texi, doc/version.texi:
+	Fix some documentation bugs.
+
+	* src/bin/geomview/common/drawer.c, src/bin/geomview/common/drawer.h, src/bin/geomview/common/transform.c:
+	New virtual "bbox-center" object id to allow motions relative to the
+	center of the bounding box of an object (which can be very different
+	from the origin of the co-ordinate system).
+
+	* src/bin/geomview/common/ui.c:
+	"bbox center" toggle did not really reset the center of motion.
+
+	* src/bin/geomview/common/worldio.c:
+	New "bbox" keyword for write command: just dump the bounding box of
+	the respective object to disc.
+
 2009-02-08  Claus-Justus Heine  <Claus.Heine@Mathematik.Uni-Freiburg.DE>
 
 	* doc/geomview.texi, doc/version-pt_BR.texi, doc/version.texi:
