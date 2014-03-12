@@ -99,6 +99,7 @@ MAINTAINERCLEANFILES = \
 
 distclean-local:
 	-rm -rf htdocs
+	-rm -rf *.t2d
 
 maintainerclean-local:
 	-for loc in $(LANGUAGES); do rm -rf geomview$${loc}.html; done
