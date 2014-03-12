@@ -30,7 +30,7 @@ AC_DEFUN([GV_INIT_GEOMVIEW],
   AC_PREREQ(2.59)
   AC_CANONICAL_TARGET([])
   AM_MAINTAINER_MODE
-  AM_INIT_AUTOMAKE([dist-bzip2 1.9])
+  AM_INIT_AUTOMAKE([dist-bzip2 dist-gzip dist-xz 1.9])
   AC_CONFIG_HEADER([config.h])
   AC_CONFIG_MACRO_DIR([m4])
 
