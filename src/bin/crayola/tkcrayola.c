@@ -20,6 +20,10 @@
  * USA, or visit http://www.gnu.org.
  */
 
+#ifdef HAVE_CONFIG_H
+# include "config.h"
+#endif
+
 #if 0
 static char copyright[] = "Copyright (C) 1992-1998 The Geometry Center\n\
 Copyright (C) 1998-2000 Geometry Technologies, Inc.";
@@ -39,6 +43,17 @@ Copyright (C) 1998-2000 Geometry Technologies, Inc.";
 
 static Tcl_Interp *magic;
 static Color rgb, hsv;
+
+static inline const char *get_tcl_result(Tcl_Interp *interp)
+{
+#if HAVE_TCL_GETSTRINGRESULT
+  return Tcl_GetStringResult(interp);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  return interp->result;
+#else
+  return "Unknown TCL Error";
+#endif
+}
 
 void
 uiFreeze(void)
@@ -119,7 +134,7 @@ uiQuery(char *ques1, char *ques2, char *ques3, char *res1, char *res2)
 {
   Tcl_VarEval(magic, "tk_dialog .question Query {", ques1, " ", ques2, " ",
 	      ques3, "} {} -1 \"", res1, "\" \"", res2, "\"", NULL);
-  return atoi(magic->result);
+  return atoi(get_tcl_result(magic));
 }
 
 int

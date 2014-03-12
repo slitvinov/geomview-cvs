@@ -19,6 +19,10 @@
  * USA, or visit http://www.gnu.org.
  */
 
+#ifdef HAVE_CONFIG_H
+# include "config.h"
+#endif
+
 #if 0
 static char copyright[] = "Copyright (C) 1992-1998 The Geometry Center\n\
 Copyright (C) 1998-2000 Geometry Technologies, Inc.";
@@ -38,6 +42,28 @@ Copyright (C) 1998-2000 Geometry Technologies, Inc.";
 
 extern IOBFILE *infile;
 
+static inline const char *get_tcl_result(Tcl_Interp *interp)
+{
+#if HAVE_TCL_GETSTRINGRESULT
+  return Tcl_GetStringResult(interp);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  return interp->result;
+#else
+  return "Unknown TCL Error";
+#endif
+}
+
+static inline void set_tcl_result(Tcl_Interp *interp, const char *result)
+{
+#if HAVE_TCL_SETRESULT
+  Tcl_SetResult(interp, (char *)result, TCL_STATIC);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  interp->result = result;
+#else
+# error How to define the result of the TCL interpreter?
+#endif
+}
+
 int DoProjection(ClientData clientdata, Tcl_Interp * interp,
 		 int argc, const char **argv)
 {
@@ -47,7 +73,7 @@ int DoProjection(ClientData clientdata, Tcl_Interp * interp,
   int axes[4];
   FILE *fileptr;
   if (argc != 5) {
-    interp->result = "Wrong number of arguments";
+    set_tcl_result(interp, "Wrong number of arguments");
     return TCL_ERROR;
   }
   printf("(if (real-id \"%s\") (write geometry - \"%s\" self) (echo \"nada\"))\n",
@@ -55,7 +81,7 @@ int DoProjection(ClientData clientdata, Tcl_Interp * interp,
   fflush(stdout);
   g = GeomFLoad(infile, "stdin");
   if (g == NULL) {
-    interp->result = "NoObj";
+    set_tcl_result(interp, "NoObj");
     iobfrewind(infile);
     return TCL_OK;
   }
@@ -71,7 +97,7 @@ int DoProjection(ClientData clientdata, Tcl_Interp * interp,
   iobftoken(infile, 0);
   if (iobfgetni(infile, 4, axes, 0) != 4) {
     iobfrewind(infile);
-    interp->result = "Wrong reply to ND-axes";
+    set_tcl_result(interp, "Wrong reply to ND-axes");
     return TCL_ERROR;
   }
   /* consume the remainder of the answer */
@@ -83,12 +109,12 @@ int DoProjection(ClientData clientdata, Tcl_Interp * interp,
   else
     g = GeomProjCam(g, ObjUniv, UnivCam, axes);
   if (g == NULL) {
-    interp->result = "Error";
+    set_tcl_result(interp, "Error");
     return TCL_OK;
   }
   fileptr = fopen(argv[3], "w");
   GeomFSave(g, fileptr, (char *) argv[3]);
   fclose(fileptr);
-  interp->result = "yes";
+  set_tcl_result(interp, "yes");
   return TCL_OK;
 }

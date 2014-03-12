@@ -19,6 +19,10 @@
  * USA, or visit http://www.gnu.org.
  */
 
+#ifdef HAVE_CONFIG_H
+# include "config.h"
+#endif
+
 #if 0
 static char copyright[] = "Copyright (C) 1992-1998 The Geometry Center\n\
 Copyright (C) 1998-2000 Geometry Technologies, Inc.";
@@ -35,6 +39,17 @@ Copyright (C) 1998-2000 Geometry Technologies, Inc.";
 static IOBFILE *infile;
 
 #define EPSILON 1e-8
+
+static inline const char *get_tcl_result(Tcl_Interp *interp)
+{
+#if HAVE_TCL_GETSTRINGRESULT
+  return Tcl_GetStringResult(interp);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  return interp->result;
+#else
+  return "Unknown TCL Error";
+#endif
+}
 
 int send_basis()
 {
@@ -133,7 +148,7 @@ void dotcl(char *command)
   if (!ourinterp)
     ourinterp = Tcl_CreateInterp();
   if (Tcl_GlobalEval(ourinterp, command)!=TCL_OK)
-    fprintf(stderr,"%s\n",ourinterp->result);
+    fprintf(stderr,"%s\n", get_tcl_result(ourinterp));
 }
 
 char *get_entry(char *entry)
@@ -141,10 +156,13 @@ char *get_entry(char *entry)
   char buf[1024];
   sprintf(buf,"%s get",entry);
   if (Tcl_GlobalEval(ourinterp,buf) != TCL_OK) {
-    fprintf(stderr,"%s\n",ourinterp->result);
+    fprintf(stderr,"%s\n", get_tcl_result(ourinterp));
     return "";
   }
-  return ourinterp->result;
+  /* cH: no one guarantees, that this const-conversion will continue
+   * to work in the future ...
+   */
+  return (char *)get_tcl_result(ourinterp);
 }
 
 void update_dimension()

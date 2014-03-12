@@ -13,7 +13,7 @@ ndview_SOURCES = ndview.c testwish.c
 #ndview_LDFLAGS= -rpath $(libdir)
 
 module_tcldir = $(moduledir)/tcl
-module_tcl_DATA = NDview NDdemo
+module_tcl_DATA = NDview.tcl NDdemo.tcl
 
 EMODULES = .geomview-ndview .geomview-nddemo
 
@@ -39,14 +39,14 @@ endif
 endif
 
 .geomview-ndview: Makefile
-	echo '(emodule-define "NDview" "$(modulepath)ndview $(tclpath)/NDview")' > $@
+	echo '(emodule-define "NDview" "$(modulepath)ndview $(tclpath)/NDview.tcl")' > $@
 
 .geomview-nddemo: Makefile
-	echo '(emodule-define "NDdemo" "$(modulepath)nddemo $(tclpath)/NDdemo")' > $@
+	echo '(emodule-define "NDdemo" "$(modulepath)nddemo $(tclpath)/NDdemo.tcl")' > $@
 
 .geomview: Makefile
-	echo '(emodule-define "NDview" "$(abs_builddir)/ndview $(abs_srcdir)/NDview")' > $@
-	echo '(emodule-define "NDdemo" "$(abs_builddir)/nddemo $(abs_srcdir)/NDdemo")' >> $@
+	echo '(emodule-define "NDview" "$(abs_builddir)/ndview $(abs_srcdir)/NDview.tcl")' > $@
+	echo '(emodule-define "NDdemo" "$(abs_builddir)/nddemo $(abs_srcdir)/NDdemo.tcl")' >> $@
 
 all-local: .geomview
 

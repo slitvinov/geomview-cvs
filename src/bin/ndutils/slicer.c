@@ -19,6 +19,10 @@
  * USA, or visit http://www.gnu.org.
  */
 
+#ifdef HAVE_CONFIG_H
+# include "config.h"
+#endif
+
 #if 0
 static char copyright[] = "Copyright (C) 1992-1998 The Geometry Center\n\
 Copyright (C) 1998-2000 Geometry Technologies, Inc.";
@@ -56,6 +60,27 @@ static Clip theClipper;
 #define clip() do_clip(&theClipper)
 #define geom() getGeom(&theClipper)
 
+static inline const char *get_tcl_result(Tcl_Interp *interp)
+{
+#if HAVE_TCL_GETSTRINGRESULT
+  return Tcl_GetStringResult(interp);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  return interp->result;
+#else
+  return "Unknown TCL Error";
+#endif
+}
+
+static inline void set_tcl_result(Tcl_Interp *interp, const char *result)
+{
+#if HAVE_TCL_SETRESULT
+  Tcl_SetResult(interp, (char *)result, TCL_STATIC);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  interp->result = result;
+#else
+# error How to define the result of the TCL interpreter?
+#endif
+}
 
 void initSlicer(void)
 {
@@ -72,7 +97,7 @@ int GetFocusCam(ClientData clientdata, Tcl_Interp * interp,
   iobfgets(str, sizeof(str), infile);
   for (ptr = str + 1; *ptr != '"'; ptr++);
   *ptr = '\0';
-  interp->result = str + 1;
+  set_tcl_result(interp, str + 1);
   return TCL_OK;
 }
 
@@ -86,11 +111,11 @@ int GetDim(ClientData clientdata, Tcl_Interp * interp,
   printf("(echo(dimension)\\n)\n");
   fflush(stdout);
   if (iobfgetni(infile, 1, &dim, 0) != 1) {
-    interp->result = "Error";
+    set_tcl_result(interp, "Error");
     return TCL_ERROR;
   }
   sprintf(str, "%d", dim);
-  interp->result = str;
+  set_tcl_result(interp, str);
   return TCL_OK;
 }
 
@@ -101,7 +126,7 @@ int CreateClipPlane(ClientData clientdata, Tcl_Interp * interp,
   int dim, x, y, i, small, big, xy[2];
   TransformN *t, *tworld, *tfinal;
   if (argc != 3) {
-    interp->result = "Wrong number of arguments";
+    set_tcl_result(interp, "Wrong number of arguments");
     return TCL_ERROR;
   }
   dim = atoi(argv[1]);
@@ -110,7 +135,7 @@ int CreateClipPlane(ClientData clientdata, Tcl_Interp * interp,
   fflush(stdout);
   iobftoken(infile, 0);
   if (iobfgetni(infile, 2, xy, 0) != 2) {
-    interp->result = "Wrong reply to ND-axes";
+    set_tcl_result(interp, "Wrong reply to ND-axes");
     iobfrewind(infile);
     return TCL_ERROR;
   }
@@ -183,7 +208,7 @@ int GetData(ClientData clientdata, Tcl_Interp * interp,
   HPointN *temp, *dir1, *dir2, *norm;
   float Dir1[3], Dir2[3], Norm[3], disp;
   if (argc != 3) {
-    interp->result = "Wrong number of arguments";
+    set_tcl_result(interp, "Wrong number of arguments");
     return TCL_ERROR;
   }
   dim = atoi(argv[1]);
@@ -192,7 +217,7 @@ int GetData(ClientData clientdata, Tcl_Interp * interp,
   fflush(stdout);
   g = GeomFLoad(infile, "stdin");
   if (g == NULL) {
-    interp->result = "NoObj";
+    set_tcl_result(interp, "NoObj");
     iobfrewind(infile);
     return TCL_OK;
   }
@@ -219,7 +244,7 @@ int GetData(ClientData clientdata, Tcl_Interp * interp,
   iobftoken(infile, 0);
   if (iobfgetni(infile, 4, a, 0) != 4) {
     iobfrewind(infile);
-    interp->result = "Wrong reply to ND-axes";
+    set_tcl_result(interp, "Wrong reply to ND-axes");
     HPtNDelete(dir1);
     HPtNDelete(dir2);
     HPtNDelete(temp);
@@ -246,7 +271,7 @@ int GetData(ClientData clientdata, Tcl_Interp * interp,
   for (i = 1; i < dim + 1; i++)
     sprintf(str + strlen(str), "%f ", (norm->v)[i]);
   sprintf(str + strlen(str), "\n");
-  interp->result = str;
+  set_tcl_result(interp, str);
 
   HPtNDelete(norm);
   HPtNDelete(temp);
@@ -265,7 +290,7 @@ int UpdatePicture(ClientData clientdata, Tcl_Interp * interp,
   char *ptr;
   TransformN *t;
   if (argc != 4) {
-    interp->result = "Wrong number of arguments";
+    set_tcl_result(interp, "Wrong number of arguments");
     return TCL_ERROR;
   }
   dim = atoi(argv[1]);
@@ -285,7 +310,7 @@ int UpdatePicture(ClientData clientdata, Tcl_Interp * interp,
   iobftoken(infile, 0);
   if (iobfgetni(infile, 4, xyz, 0) != 4) {
     iobfrewind(infile);
-    interp->result = "Wrong reply to ND-axes";
+    set_tcl_result(interp, "Wrong reply to ND-axes");
     return TCL_ERROR;
   }
   /* consume the remainder of the answer */
@@ -323,22 +348,22 @@ int SliceNDice(ClientData clientdata, Tcl_Interp * interp,
   int i, dim, gdim, n, method, hide_edges, hide_faces;
 
   if (argc < 5) {
-    interp->result = "Wrong number of arguments";
+    set_tcl_result(interp, "Wrong number of arguments");
     return TCL_OK;
   }
   if (atoi(argv[4]) == 3) {
     if (argc != 9) {
-      interp->result = "Wrong number of arguments";
+      set_tcl_result(interp, "Wrong number of arguments");
       return TCL_OK;
     }
   } else if (atoi(argv[4]) == 4) {
     if (argc != 8) {
-      interp->result = "Wrong number of arguments";
+      set_tcl_result(interp, "Wrong number of arguments");
       return TCL_OK;
     }
   } else {
     if (argc != 5) {
-      interp->result = "Wrong number of arguments";
+      set_tcl_result(interp, "Wrong number of arguments");
       return TCL_OK;
     }
   }
@@ -355,7 +380,7 @@ int SliceNDice(ClientData clientdata, Tcl_Interp * interp,
   fflush(stdout);
   g = GeomFLoad(infile, "stdin");
   if (g == NULL) {
-    interp->result = "NoObj";
+    set_tcl_result(interp, "NoObj");
     iobfrewind(infile);
     return TCL_OK;
   }
@@ -374,7 +399,7 @@ int SliceNDice(ClientData clientdata, Tcl_Interp * interp,
   converted = GeomtoNoff(g, NULL);
   gdim = GeomDimension(converted);
   if (dim != gdim) {
-    interp->result = "DiffDims";
+    set_tcl_result(interp, "DiffDims");
     return TCL_OK;
   }
   switch ((method = atoi(argv[4]))) {
@@ -538,6 +563,6 @@ int SliceNDice(ClientData clientdata, Tcl_Interp * interp,
   HPtNDelete(direction);
   HPtNDelete(tdir);
 
-  interp->result = "yes";
+  set_tcl_result(interp, "yes");
   return TCL_OK;
 }

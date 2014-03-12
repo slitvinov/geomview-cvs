@@ -19,6 +19,10 @@
  * USA, or visit http://www.gnu.org.
  */
 
+#ifdef HAVE_CONFIG_H
+# include "config.h"
+#endif
+
 #if 0
 static char copyright[] = "Copyright (C) 1992-1998 The Geometry Center\n\
 Copyright (C) 1998-2000 Geometry Technologies, Inc.";
@@ -64,6 +68,28 @@ it returns an approximate answer.
 The second function verifies that the currently specified camera is a 
 valid camera name*/
 
+static inline const char *get_tcl_result(Tcl_Interp *interp)
+{
+#if HAVE_TCL_GETSTRINGRESULT
+  return Tcl_GetStringResult(interp);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  return interp->result;
+#else
+  return "Unknown TCL Error";
+#endif
+}
+
+static inline void set_tcl_result(Tcl_Interp *interp, const char *result)
+{
+#if HAVE_TCL_SETRESULT
+  Tcl_SetResult(interp, (char *)result, TCL_STATIC);
+#elif HAVE_STRUCT_TCL_INTERP_RESULT
+  interp->result = result;
+#else
+# error How to define the result of the TCL interpreter?
+#endif
+}
+
 int GeomExDir(ClientData clientdata, Tcl_Interp * interp,
 	      int argc, const char **argv)
 {
@@ -74,7 +100,7 @@ int GeomExDir(ClientData clientdata, Tcl_Interp * interp,
   int n = 0, dimdir;
   TransformN *t;
   if (argc != 5) {
-    interp->result = "wrong number of args";
+    set_tcl_result(interp, "wrong number of args");
     return TCL_ERROR;
   }
 
@@ -99,7 +125,7 @@ exist return "NoObj"*/
   fflush(stdout);
   g = GeomFLoad(infile, "stdin");
   if (g == NULL) {
-    interp->result = "NoObj";
+    set_tcl_result(interp, "NoObj");
     iobfrewind(infile);
     return TCL_OK;
   }
@@ -119,7 +145,7 @@ Otherwise, place the results in a string*/
 
   results = GeomExtentDir(g, t, dimdir, direction, atoi(argv[4]));
   if (results == NULL) {
-    interp->result = "Error";
+    set_tcl_result(interp, "Error");
     return TCL_OK;
   }
   if (results[2] == 0.0)
@@ -128,7 +154,7 @@ Otherwise, place the results in a string*/
     sprintf(str, "%f %f", results[0], results[1]);
   free(results);
   free(direction);
-  interp->result = str;
+  set_tcl_result(interp, str);
   return TCL_OK;
 }
 
@@ -143,15 +169,15 @@ int ObjExistCheck(ClientData clientdata, Tcl_Interp * interp,
   fflush(stdout);
   str = iobftoken(infile, 0);
   if (strcmp(str, "yes") == 0) {
-    interp->result = "yes";
+    set_tcl_result(interp, "yes");
   } else if (strcmp(str, "no") == 0) {
-    interp->result = "no";
+    set_tcl_result(interp, "no");
   } else {
     static char msg[1024];
 
     sprintf(msg, "obj: \"%s\", answer: \"%s\"", argv[1], str);
 
-    interp->result = msg /*"Error" */ ;
+    set_tcl_result(interp, msg /*"Error" */);
     return TCL_ERROR;
   }
   return TCL_OK;

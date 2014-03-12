@@ -3,7 +3,7 @@ DEFS = -DHAVE_CONFIG_H
 INCLUDES = -I$(geomviewincludes)\
  -I$(geomviewincludes:=/private)\
  $(default_includes)\
- -I$(XFORMS_ALL_INCLUDES)
+ $(XFORMS_ALL_INCLUDES)
 
 LDADD =	$(OOGLLIB) $(XFORMS_ALL_LIB) $(XLIBS)
 
