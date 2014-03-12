@@ -1,0 +1,25 @@
+Mac OS X
+--------
+
+X11 (on the Mac OS X Install DVD) and the X11SDK (part of the Xcode Developer Tools)
+must be installed before Geomview can be compiled. OpenMotif or Lesstif can be
+manually compiled from source or installed with a package manager like Fink
+(http://www.finkproject.org/) or MacPorts (http://www.macports.org/). Both
+package managers also provide their own Geomview package.
+
+On Mac OS X 10.5 please execute the following line before
+running configure (see: http://developer.apple.com/qa/qa2007/qa1567.html)
+export LDFLAGS="-dylib_file \
+    /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib:\
+    /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib"
+
+For older OSX versions Geomview can be configured with
+./configure --with-opengl=/usr/X11R6 --with-htmlbrowser=open --with-pdfviewer=open \
+            --with-motif=/path/to/your/motif/installation
+
+This enables OpenGL support and uses your default HTML browser and PDF viewer for
+viewing the Geomview documentation.
+
+Newer OSX Versions may work "out of the box", but you definitely need
+X11 and OpenMotif, and you want to have the XForms library. I'm using
+the Mac Ports project, or compile stuff like this by myself.
