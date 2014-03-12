@@ -16,7 +16,8 @@ EXTRA_DIST = geomview.pdf geomview.html\
   example1.c example2.c example3.c example4.tcl\
   OOGL.m.txt motion.tex $(man_MANS)\
   $(PSIMAGES) $(PNGIMAGES) $(PDFIMAGES) $(EPSIMAGES)\
-  pt_BR/texinfo.tex pt_BR/acentos_texinfo.sh pt_BR/geomview_cvs.sh
+  pt_BR/texinfo.tex pt_BR/acentos_texinfo.sh pt_BR/geomview_cvs.sh\
+  FAQ/FAQ-pt_BR.html FAQ/FAQ-pt_BR.tex FAQ/FAQ.html FAQ/FAQ.tex FAQ/README
 
 AM_MAKEINFOFLAGS = --no-validate
 info_TEXINFOS = geomview.texi geomview-pt_BR.texi
