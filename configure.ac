@@ -47,17 +47,6 @@ AH_BOTTOM([#if D1_DEBUG
 #define D1PRINT(args)
 #endif
 
-#if HAVE_MATH_H
-# include <math.h>
-#endif
-
-#ifdef isfinite
-# ifdef finite
-#  undef finite
-# endif
-# define finite(x) isfinite(x)
-#endif
-
 #define _FILE_OFFSET_BITS 64
 #define _LARGEFILE64_SOURCE
 
@@ -74,6 +63,17 @@ AH_BOTTOM([#if D1_DEBUG
 #if !HAVE_STAT || HAVE_STAT_EMPTY_STRING_BUG 
 # define stat(path, buf) gv_stat(path, buf)
 # define fstat(fd, buf) gv_fstat(fd, buf)
+#endif
+
+#if HAVE_MATH_H
+# include <math.h>
+#endif
+
+#ifdef isfinite
+# ifdef finite
+#  undef finite
+# endif
+# define finite(x) isfinite(x)
 #endif
 
 #ifdef HAVE_STDBOOL_H
