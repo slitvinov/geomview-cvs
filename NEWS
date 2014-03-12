@@ -111,7 +111,7 @@
 
    * The manual now has cross-references for individual GCL commands.
 
-   cH <Claus.Heine@Mathematik.Uni-Freiburg.DE>
+   cH <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
 
 1.8.2 November 2006 (never released)
 
@@ -147,7 +147,7 @@
    * Basic INST support for ND transformations.
    * Picking works now with ND-viewing.
 
-   cH <Claus.Heine@Mathematik.Uni-Freiburg.DE>
+   cH <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>
 
 1.8.1	March, 2001
 
