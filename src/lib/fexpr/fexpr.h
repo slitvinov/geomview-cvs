@@ -37,8 +37,8 @@ struct expression {
 typedef double (*func_double)(double);
 typedef double (*func_double_double)(double, double);
 
-typedef void (*func_complex)(fcomplex *source, fcomplex*result);
-typedef void (*func_complex_complex)(fcomplex *source1, fcomplex *source2, fcomplex*result);
+typedef void (*func_complex)(const fcomplex *source, fcomplex*result);
+typedef void (*func_complex_complex)(const fcomplex *source1, const fcomplex *source2, fcomplex*result);
 
 struct expr_elem {
   enum expr_op {
@@ -106,34 +106,34 @@ extern struct expr_binfunc {
 } expr_binfuncs[];
 
 
-extern void fcomplex_re(fcomplex *,fcomplex *);
-extern void fcomplex_im(fcomplex *,fcomplex *);
-extern void fcomplex_abs(fcomplex *,fcomplex *);
-extern void fcomplex_log(fcomplex *,fcomplex *);
-extern void fcomplex_log10(fcomplex *,fcomplex *);
-extern void fcomplex_sqrt(fcomplex *,fcomplex *);
-extern void fcomplex_cos(fcomplex *,fcomplex *);
-extern void fcomplex_arccos(fcomplex *,fcomplex *);
-extern void fcomplex_sin(fcomplex *,fcomplex *);
-extern void fcomplex_arcsin(fcomplex *,fcomplex *);
-extern void fcomplex_tan(fcomplex *,fcomplex *);
-extern void fcomplex_arctan(fcomplex *,fcomplex *);
-extern void fcomplex_cot(fcomplex *,fcomplex *);
-extern void fcomplex_sec(fcomplex *,fcomplex *);
-extern void fcomplex_csc(fcomplex *,fcomplex *);
-extern void fcomplex_cosh(fcomplex *,fcomplex *);
-extern void fcomplex_sinh(fcomplex *,fcomplex *);
-extern void fcomplex_tanh(fcomplex *,fcomplex *);
-extern void fcomplex_arccosh(fcomplex *,fcomplex *);
-extern void fcomplex_arcsinh(fcomplex *,fcomplex *);
-extern void fcomplex_arctanh(fcomplex *,fcomplex *);
-extern void fcomplex_floor(fcomplex *,fcomplex *);
-extern void fcomplex_round(fcomplex *,fcomplex *);
-extern void fcomplex_ceiling(fcomplex *,fcomplex *);
-extern void fcomplex_exp(fcomplex *,fcomplex *);
+extern void fcomplex_re(const fcomplex *, fcomplex *);
+extern void fcomplex_im(const fcomplex *, fcomplex *);
+extern void fcomplex_abs(const fcomplex *, fcomplex *);
+extern void fcomplex_log(const fcomplex *, fcomplex *);
+extern void fcomplex_log10(const fcomplex *, fcomplex *);
+extern void fcomplex_sqrt(const fcomplex *, fcomplex *);
+extern void fcomplex_cos(const fcomplex *, fcomplex *);
+extern void fcomplex_arccos(const fcomplex *, fcomplex *);
+extern void fcomplex_sin(const fcomplex *, fcomplex *);
+extern void fcomplex_arcsin(const fcomplex *, fcomplex *);
+extern void fcomplex_tan(const fcomplex *, fcomplex *);
+extern void fcomplex_arctan(const fcomplex *, fcomplex *);
+extern void fcomplex_cot(const fcomplex *, fcomplex *);
+extern void fcomplex_sec(const fcomplex *, fcomplex *);
+extern void fcomplex_csc(const fcomplex *, fcomplex *);
+extern void fcomplex_cosh(const fcomplex *, fcomplex *);
+extern void fcomplex_sinh(const fcomplex *, fcomplex *);
+extern void fcomplex_tanh(const fcomplex *, fcomplex *);
+extern void fcomplex_arccosh(const fcomplex *, fcomplex *);
+extern void fcomplex_arcsinh(const fcomplex *, fcomplex *);
+extern void fcomplex_arctanh(const fcomplex *, fcomplex *);
+extern void fcomplex_floor(const fcomplex *, fcomplex *);
+extern void fcomplex_round(const fcomplex *, fcomplex *);
+extern void fcomplex_ceiling(const fcomplex *, fcomplex *);
+extern void fcomplex_exp(const fcomplex *, fcomplex *);
 
-extern void fcomplex_pow(fcomplex *,fcomplex *,fcomplex *);
-extern void fcomplex_atan2(fcomplex *,fcomplex *,fcomplex *);
+extern void fcomplex_pow(const fcomplex *, const fcomplex *, fcomplex *);
+extern void fcomplex_atan2(const fcomplex *, const fcomplex *, fcomplex *);
 
 extern double freal_re(double);
 extern double freal_im(double);
@@ -141,8 +141,8 @@ extern double freal_cot(double);
 extern double freal_sec(double);
 extern double freal_csc(double);
 
-extern void fcomplex_monstub(fcomplex *,fcomplex *);
-extern void fcomplex_binstub(fcomplex *,fcomplex *, fcomplex *);
+extern void fcomplex_monstub(const fcomplex *,fcomplex *);
+extern void fcomplex_binstub(const fcomplex *, const fcomplex *, fcomplex *);
 extern double freal_monstub(double);
 extern double freal_binstub(double,double);
 

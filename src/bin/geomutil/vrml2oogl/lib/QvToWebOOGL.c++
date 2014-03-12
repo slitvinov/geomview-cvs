@@ -1304,8 +1304,9 @@ static int knowngsfont(char *str)
   if(access(str, 0) >= 0)
     return 1;
 
-  char buf[2048], *p, *tail;
-  char *gsfontpath = getenv("GS_FONTPATH");
+  char buf[2048];
+  const char *p, *tail;
+  const char *gsfontpath = getenv("GS_FONTPATH");
 
   if(gsfontpath == NULL)
     gsfontpath = "/usr/local/lib/ghostscript/fonts";

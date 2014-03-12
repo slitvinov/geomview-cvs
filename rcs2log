@@ -1,6 +1,6 @@
 #! /bin/sh
 /usr/bin/rcs2log \
- -u "rotdrop	Claus-Justus Heine	Claus.Heine@Mathematik.Uni-Freiburg.DE"\
+ -u "rotdrop	Claus-Justus Heine	Claus-Justus.Heine@IANS.Uni-Stuttgart.DE"\
  -u "mphillips	Mark Phillips	mbp@geomtech.com"\
  -u "lloydwood	Lloyd Wood	L.Wood@surrey.ac.uk"\
  -u "smr99	Steve M. Robbins	steve@sumost.ca"\

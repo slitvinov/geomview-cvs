@@ -396,6 +396,7 @@ int main(int argc, char *argv[])
 	if ((n = read(fd, buffer, sizeof(buffer))) > 0) {
 	  int dummy;
 	  dummy = write(1, buffer, n);
+          (void)dummy;
 	}
       } else {
 	break;

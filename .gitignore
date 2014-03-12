@@ -43,6 +43,7 @@ blah.ps
 blah.rib
 blah.vect
 build*
+compile
 config.cache
 
 config.guess

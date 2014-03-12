@@ -621,6 +621,7 @@ static void ign_fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream)
   size_t result;
   
   result = fwrite(ptr, size, nmemb, stream);
+  (void)result;
 }
 
 /* We do not record the file-name, so we can only output raw image

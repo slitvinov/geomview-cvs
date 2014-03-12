@@ -1,4 +1,4 @@
-1.9.5 May 2008
+1.9.5 March 2014
 
    * vastly extended lisp-interpreter, including lambda-expression, defun,
      let, while, setq, eval
@@ -12,6 +12,8 @@
    * other bug-fixes (notably: multi-object geometry-only files work again)
 
    * memory allocation fixes
+
+   * compilation and build fixes
 
 1.9.4 August 2007
 

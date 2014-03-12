@@ -679,6 +679,7 @@ void silence_errors()
     if(oldstderr < 0)
 	oldstderr = dup(fileno(stderr));
     dummy = freopen("/dev/null", "w", stderr);
+    (void)dummy;
   }
 }
 
@@ -687,6 +688,7 @@ void resume_errors()
   if(oldstderr >= 0) {
     FILE *dummy;
     dummy = freopen("/dev/null", "w", stderr);
+    (void)dummy;
     dup2(oldstderr, fileno(stderr));
     close(oldstderr);
     oldstderr = -1;

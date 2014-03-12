@@ -126,6 +126,7 @@ void UIloadinterface()
 
   oldstderr = dup(fileno(stderr));
   dummy = freopen("/dev/null", "w", stderr);
+  (void)dummy;
 
   /* configure resize policy of window */
 

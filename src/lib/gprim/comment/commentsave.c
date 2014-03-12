@@ -45,6 +45,7 @@ static void ign_fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream)
   size_t result;
   
   result = fwrite(ptr, size, nmemb, stream);
+  (void)result;
 }
 
 Comment *CommentFSave(Comment *comment, FILE *file, char *fname)

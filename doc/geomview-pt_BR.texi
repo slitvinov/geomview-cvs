@@ -4371,22 +4371,22 @@ escolhas alternativas.
 
 @menu
 * Objetos de aparencia::        Objetos de apar@^{e}ncia.
-* image::                       Objetos de imagem.
-* transform::                   Matrizes de transforma@,{c}@~{a}o.
-* ntransform::                  Matrizes de Transforma@,{c}@~{a}o N-dimensional.
+* image objects::               Objetos de imagem.
+* transform objects::           Matrizes de transforma@,{c}@~{a}o.
+* ntransform objects::          Matrizes de Transforma@,{c}@~{a}o N-dimensional.
 * Objeto camera::               C@^{a}meras.
-* window::                      Janelas.
+* window objects::              Janelas.
 @end menu
 
 @comment ----------------------------------------------------------------
-@node Objetos de aparencia, image, Objetos nao-geometricos, Objetos nao-geometricos
+@node Objetos de aparencia, image objects, Objetos nao-geometricos, Objetos nao-geometricos
 @subsection Objetos de aparencia
 Apar@^{e}ncias s@~{a}o objetos OOGL com caracter@'{i}sticas pr@'{o}prias, que simplesmente significam que
 @'{e} poss@'{i}vel fornecer a eles nomes simb@'{o}licos (Veja @ref{Referencias}). Existem
 outras se@,{c}@~{o}es manuseado detalhes de
 apar@^{e}ncia. Veja @ref{Aparencias}.
 
-@node image, transform, Objetos de aparencia, Objetos nao-geometricos
+@node image objects, transform objects, Objetos de aparencia, Objetos nao-geometricos
 @subsection Objetos de imagem
 
 Objetos de imagem s@~{a}o usados para especificar dados de pixmap ou para texturas
@@ -4648,7 +4648,7 @@ canais RGB s@~{a}o initializados para 0, e um canal alfa omitido @'{e}
 inicializado para @code{maxval}, i.e. omitindo os dados do canal alfa para
 uma imagem RGBA @'{e} apenas o mesmo que definir uma imagem RGB.
 
-@node transform, ntransform, image, Objetos nao-geometricos
+@node transform objects, ntransform objects, image objects, Objetos nao-geometricos
 @subsection Objetos de Transforma@,{c}@~{a}o
 
 Onde uma matriz simples 4x4 @'{e} esperada -- como no campo de @code{transform}
@@ -4727,7 +4727,7 @@ Alguns exemplos, em contextos onde eles podem ser usados:
 @end example
 
 @comment ----------------------------------------------------------------
-@node ntransform, Objeto camera, transform, Objetos nao-geometricos
+@node ntransform objects, Objeto camera, transform objects, Objetos nao-geometricos
 @subsection Objetos ND-Transform
 
 Onde -- no contexto de visualiza@,{c}@~{a}o NDimensional -- uma matriz simples (N+1)x(N+1) @'{e}
@@ -4824,7 +4824,7 @@ Alguns exemplos, em contextos onde eles possivelmente podem ser usados:
 @end example
 
 @comment ----------------------------------------------------------------
-@node Objeto camera, window, ntransform, Objetos nao-geometricos
+@node Objeto camera, window objects, ntransform objects, Objetos nao-geometricos
 @subsection c@^{a}mera
 
 Um objeto c@^{a}mera especifica as seguintes propriedades de uma c@^{a}mera:
@@ -4949,7 +4949,7 @@ A sintaxe para uma c@^{a}mera @'{e}:
 
 
 @comment ----------------------------------------------------------------
-@node window,  , Objeto camera, Objetos nao-geometricos
+@node window objects,  , Objeto camera, Objetos nao-geometricos
 @subsection Janela
 
 Um objeto janela especifica tamanho, posi@,{c}@~{a}o, e outras informa@,{c}@~{o}es
@@ -6532,7 +6532,7 @@ arg2 @dots{} )}, onde @code{func} @'{e} o nome da fun@,{c}@`{a}o e @code{arg1},
 @c @table @code
 
 @menu
-* shell::                       @code{(! COMANDOSHELL)}
+* shell-shortcut::              @code{(! COMANDOSHELL)}
 * lt::                          @code{(< EXPR1 EXPR2)}
 * eq::                          @code{(= EXPR1 EXPR2)}
 * gt::                          @code{(> EXPR1 EXPR2)}
@@ -6540,9 +6540,9 @@ arg2 @dots{} )}, onde @code{func} @'{e} o nome da fun@,{c}@`{a}o e @code{arg1},
 * div::                         @code{(/ EXPR1 EXPR2)}
 * add::                         @code{(+ EXPR1 EXPR2)}
 * sub::                         @code{(- EXPR1 EXOR2)}
-* help::                        @code{(? COMANDO)}
-* morehelp::                    @code{(?? COMANDO)}
-* emodule-run::                 @code{(| NOME)}
+* help-shortcut::               @code{(? COMANDO)}
+* morehelp-shortcut::           @code{(?? COMANDO)}
+* emodule-run-shortcut::        @code{(| NOME)}
 * all::                         @code{(all objetogeom@'{e}trico|c@^{a}mera|emodule)}
 * and::                         @code{(and EXPR1 EXPR2)}
 * ap-override::                 @code{(ap-override [on|off])}
@@ -6701,7 +6701,7 @@ arg2 @dots{} )}, onde @code{func} @'{e} o nome da fun@,{c}@`{a}o e @code{arg1},
 
 Nota do tradutor: os termos ``express@~{a}o lambda" e ``express@~{a}o S" s@~{a}o espec@'{i}ficos da linguagem de programa@,{c}@~{a}o Lisp.
 
-@node shell, lt, GCL Reference, GCL Reference
+@node shell-shortcut, lt, GCL Reference, GCL Reference
 @subsection !
 @findex !, shell
 @findex shell, !
@@ -6710,7 +6710,7 @@ Nota do tradutor: os termos ``express@~{a}o lambda" e ``express@~{a}o S" s@~{a}o
 @'{e} um sin@^{o}nimo de @code{shell}. Veja @ref{shell}.
 @end table
 
-@node lt, eq, shell, GCL Reference
+@node lt, eq, shell-shortcut, GCL Reference
 @subsection <
 @findex <
 @table @code
@@ -6761,7 +6761,7 @@ Divide @var{EXPR1} por @var{EXPR2} e retorna o resultado.
 Adiciona @var{EXPR1} a @var{EXPR2} e retorna o resultado.
 @end table
 
-@node sub, help, add, GCL Reference
+@node sub, help-shortcut, add, GCL Reference
 @subsection -
 @findex -
 @table @code
@@ -6769,7 +6769,7 @@ Adiciona @var{EXPR1} a @var{EXPR2} e retorna o resultado.
 Subtrai @var{EXPR2} da @var{EXPR1} e retorna o resultado.
 @end table
 
-@node help, morehelp, sub, GCL Reference
+@node help-shortcut, morehelp-shortcut, sub, GCL Reference
 @subsection ?
 @findex ?
 @table @code
@@ -6780,7 +6780,7 @@ Ajuda de comando em uma linha; lista nomes somente se multiplos comandos coincid
 @code{?} @'{e} um sin@^{o}nimo para @ref{help, @code{(help @dots{})}}
 @end table
 
-@node morehelp, emodule-run, help, GCL Reference
+@node morehelp-shortcut, emodule-run-shortcut, help-shortcut, GCL Reference
 @subsection ??
 @findex ??
 @table @code
@@ -6790,7 +6790,7 @@ Mostra mais informa@,{c}@~{a}o que @code{(? comando)}. @code{??} @'{e} um sin@^{
 para @ref{morehelp, @code{morehelp}}.
 @end table
 
-@node emodule-run, all, morehelp, GCL Reference
+@node emodule-run-shortcut, all, morehelp-shortcut, GCL Reference
 @subsection |
 @findex |, emodule-run
 @findex emodule-run, |
@@ -6799,7 +6799,7 @@ para @ref{morehelp, @code{morehelp}}.
 @code{|} @'{e}m um sin@^{o}nimo para @code{emodule-run}.
 @end table
 
-@node all, and, emodule-run, GCL Reference
+@node all, and, emodule-run-shortcut, GCL Reference
 @subsection all
 @findex all
 @table @code

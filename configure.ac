@@ -1,5 +1,5 @@
 AC_PREREQ(2.59)
-AC_INIT(geomview, [1.9.5], Claus-Justus Heine <Claus.Heine@Mathematik.Uni-Freiburg.DE>)
+AC_INIT(geomview, [1.9.5], Claus-Justus Heine <Claus-Justus.Heine@IANS.Uni-Stuttgart.DE>)
 AC_MSG_RESULT([configuring $PACKAGE_NAME $PACKAGE_VERSION])
 AC_CANONICAL_TARGET([])
 AM_INIT_AUTOMAKE([dist-bzip2 1.10])
@@ -40,10 +40,22 @@ char *alloca ();
 #  endif
 # endif
 #endif])
+
 AH_BOTTOM([#if D1_DEBUG
 #define D1PRINT(args) printf args
 #else
 #define D1PRINT(args)
+#endif
+
+#if HAVE_MATH_H
+# include <math.h>
+#endif
+
+#ifdef isfinite
+# ifdef finite
+#  undef finite
+# endif
+# define finite(x) isfinite(x)
 #endif
 
 #define _FILE_OFFSET_BITS 64

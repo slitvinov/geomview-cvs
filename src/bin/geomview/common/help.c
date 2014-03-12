@@ -82,6 +82,7 @@ void ui_manual_browser(const char *type)
     int dummy;
     snprintf(helper, PATH_MAX, "%s %s &", browser, file);
     dummy = system(helper);
+    (void)dummy;
   }
 }
 
