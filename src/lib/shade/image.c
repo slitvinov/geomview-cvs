@@ -36,6 +36,8 @@
 
 #ifndef HAVE_LIBZ
 # define HAVE_LIBZ 0
+#elif HAVE_LIBZ
+# define HAVE_LIBZ 1
 #endif
 
 #if HAVE_LIBZ
@@ -1025,9 +1027,15 @@ struct filter
 };
 
 static struct filter decompressors[] = {
-  { decompressors+1, "gzip -dc", gzip_data_pipe, { "z", "gz", "gzip", NULL } },
-  { decompressors+2, "bzip2 -dc", NULL, { "bz2", "bzip2", NULL } },
+#if HAVE_LIBZ  
+  { decompressors+1, NULL, gzip_data_pipe, { "z", "gz", "gzip", NULL } },
+#else
+  { decompressors+1, "gzip -dc", NULL, { "z", "gz", "gzip", NULL } },
+#endif
+  { HAVE_LIBZ ? decompressors+2 : NULL, "bzip2 -dc", NULL, { "bz2", "bzip2", NULL } },
+#if HAVE_LIBZ  
   { NULL, NULL, zlib_data_pipe, { "zlib", NULL } },
+#endif
 };
 
 static struct filter converters[] = {
