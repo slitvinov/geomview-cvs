@@ -1027,8 +1027,8 @@ struct filter
 };
 
 static struct filter decompressors[] = {
-#if HAVE_LIBZ  
-  { decompressors+1, NULL, gzip_data_pipe, { "z", "gz", "gzip", NULL } },
+#if HAVE_LIBZ
+  { decompressors+1, "gzip -dc", gzip_data_pipe, { "z", "gz", "gzip", NULL } },
 #else
   { decompressors+1, "gzip -dc", NULL, { "z", "gz", "gzip", NULL } },
 #endif
